@@ -1,6 +1,6 @@
-# Flask S3 Buckets API on AWS EC2
+# Flask S3 Buckets API on AWS EC2 with API Gateway
 
-A REST API built with Python and Flask, deployed on an AWS EC2 instance. This project exposes a GET endpoint to list all S3 bucket names in your AWS account.
+A REST API built with Python and Flask, deployed on an AWS EC2 instance and exposed securely through AWS API Gateway. The API Gateway acts as the front door — providing HTTPS, throttling, and hiding the EC2 IP — while the Flask app on EC2 handles the logic, calling AWS S3 via boto3 to list all bucket names in your AWS account.
 
 ---
 
@@ -34,6 +34,8 @@ Day-3-Ec2-API/
 ## Architecture Overview
 
 > Note: The architecture diagram file (`Architecture_Diagram.excalidraw.svg`) shows `app.py` — the correct filename is `app_api.py`. The diagram flow is otherwise accurate: Client → API Gateway → Security Group → EC2 → Flask → boto3 → IAM → S3.
+
+![Architecture Diagram](Architecture_Diagram.excalidraw.svg)
 
 ```
                                ┌──────────────────────────────────────────────────────────────────────┐
